@@ -1,0 +1,21 @@
+HW4 AI use
+
+Tool: OpenAI ChatGPT (Codex).
+Prompt: Copy the HW3 directory to HW4 and apply the supplied HW4 Security & Authorization assignment, using the supplied authentication lecture as guidance. The full prompt included the assignment requirements and grading rubric.
+
+AI reviewed the requirements and lecture, updated the database, implemented authentication, authorization, customer creation, redemption, and documentation.
+
+Suggestion revised: The generic assignment table restricts redemption to customers, but the authoritative AirAsia requirements document lists both Customer and Admin. The implementation permits both roles to redeem from their own account.
+
+Verification: The SQLite schema and seed were checked for integrity and foreign-key consistency. Live PHP testing was then completed with PHP 7.4: required credential login, unauthorized direct access, customer creation, logout, successful redemption, and insufficient-point behavior were verified. The successful redemption changed pjones from 12,000 to 2,000 points and inserted one REDEMPTION record; the insufficient test left the balance and record count unchanged.
+
+Follow-up prompt: Carefully review the assignment again, check the implementation and tests, fix bugs, and remove any temporary files from creation.
+
+The follow-up review corrected the update redirect, validation, development router checks, and Customer-only redemption authorization. Fourteen database checks passed, and live PHP/browser tests were completed after PHP was available. Both grading-account passwords passed PHP password_verify() against the stored bcrypt hashes; the included helper can regenerate replacements with PHP password_hash().
+
+Authentication, Authorization, and Redemption verification:
+1. I verified that I can sign in as both bsmith and pjones and that an incorrect password or user name is rejected.
+2. I verified that I cannot visit the "add gift cards" page as pjones (a standard customer).
+3. I verified that I could not redeem a gift card that cost more than what I had in my account. 
+   I also verified that I could redeem my points for a gift card that cost less than my total points.
+   I verified that my points were subtracted after redemption.

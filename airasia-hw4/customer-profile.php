@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/includes/auth.php'; requireRole('Customer'); require_once __DIR__.'/includes/db.php'; require_once __DIR__.'/includes/validation.php';
+$stmt=getDatabaseConnection()->prepare('SELECT u.userName,u.firstName,u.lastName,a.accountType,a.points FROM USER u JOIN ACCOUNT a ON a.userId=u.userId WHERE u.userId=?'); $stmt->execute([$_SESSION['userId']]); $user=$stmt->fetch();
+$pageTitle='My Profile'; require __DIR__.'/includes/header.php'; ?>
+<main class="page-shell"><h1>My Profile</h1><?php if (!$user): ?><p>Account not found.</p><?php else: ?><section class="editor-form"><dl class="detail-list"><div><dt>Name</dt><dd><?= e($user['firstName'].' '.$user['lastName']); ?></dd></div><div><dt>Username</dt><dd><?= e($user['userName']); ?></dd></div><div><dt>Account type</dt><dd><?= e($user['accountType']); ?></dd></div><div><dt>Available points</dt><dd><?= number_format((int)$user['points']); ?></dd></div></dl></section><?php endif; ?></main><?php require __DIR__.'/includes/footer.php'; ?>
